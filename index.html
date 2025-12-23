@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Socks of Destiny</title><link rel="manifest" href="manifest.json"/><meta name="theme-color" content="#0b0b0f"/>
+<style>/* (styles trimmed for brevity in generator; full app uses app.js for logic) */
+:root{--bg:#0b0b0f;--stroke:rgba(255,255,255,.12);--panel:rgba(0,0,0,.35);}*{box-sizing:border-box;}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:radial-gradient(1200px 800px at 20% 10%, rgba(255,77,77,.20), transparent 55%),radial-gradient(900px 700px at 80% 20%, rgba(125,255,178,.14), transparent 55%),var(--bg);color:#fff;min-height:100vh;overflow:hidden;}
+.screen{position:fixed;inset:0;display:none;padding:18px}.screen.active{display:flex}.center{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.card{width:min(680px,96vw);background:var(--panel);border:1px solid var(--stroke);border-radius:22px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.55);backdrop-filter:blur(10px)}
+.logoWrap{display:flex;justify-content:center;padding:10px 0 14px}.logo{width:min(420px,78vw);height:auto;border-radius:18px;filter:drop-shadow(0 12px 20px rgba(0,0,0,.55))}
+.topBar{position:fixed;top:10px;left:0;right:0;display:flex;justify-content:flex-end;padding:0 14px;pointer-events:none;z-index:50}
+.cog{pointer-events:auto;width:44px;height:44px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);color:#fff;font-weight:1000}
+.wheelLayout{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.wheelWrap{width:min(560px,92vw);aspect-ratio:1/1;position:relative;border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);box-shadow:0 14px 40px rgba(0,0,0,.55)}
+canvas{width:100%;height:100%;display:block}.pointer{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:26px solid rgba(255,255,255,.92);filter:drop-shadow(0 6px 12px rgba(0,0,0,.7))}
+.hud{width:min(560px,92vw)}.pill{padding:12px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.28);font-weight:1000;text-align:center}
+.btnRow{width:min(560px,92vw);display:flex;gap:10px}.btn{flex:1;border:0;border-radius:18px;padding:14px 14px;font-weight:1000;color:#0b0b0f;background:linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.75))}
+.btn.alt{color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.55);z-index:100}.overlay.show{display:flex}
+.turnCard{width:min(640px,96vw);max-height:92vh;overflow:auto;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:24px}
+.turnHead{padding:16px 16px 10px;border-bottom:1px solid rgba(255,255,255,.10)}.turnTitle{font-size:22px;font-weight:1100;margin:0 0 6px}
+.turnBody{padding:14px 16px;font-weight:1000;font-size:18px;line-height:1.25}
+.turnFooter{position:sticky;bottom:0;background:rgba(10,10,10,.92);padding:14px 16px 18px;border-top:1px solid rgba(255,255,255,.10);display:flex;gap:10px}
+.primary{background:linear-gradient(180deg, rgba(255,77,77,.95), rgba(255,77,77,.75));color:#140406}
+.cursor{display:inline-block;width:10px;height:18px;background:rgba(255,255,255,.9);border-radius:4px;margin-left:6px;animation:blink .9s steps(1) infinite;vertical-align:middle}@keyframes blink{50%{opacity:0}}
+.diceAnim{display:none;margin:12px 16px 0;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.30);align-items:center;gap:14px}.diceAnim.show{display:flex}
+.die{width:54px;height:54px;border-radius:14px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);position:relative;animation:dieRoll 1.05s ease-in-out infinite}@keyframes dieRoll{0%{transform:rotate(0deg) scale(1)}35%{transform:rotate(140deg) scale(1.06)}70%{transform:rotate(310deg) scale(.98)}100%{transform:rotate(360deg) scale(1)}}
+.pip{position:absolute;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.9)}.p1{top:22px;left:22px}.p2{top:10px;left:10px}.p3{top:10px;right:10px}.p4{bottom:10px;left:10px}.p5{bottom:10px;right:10px}.p6{top:22px;right:22px}
+.triviaBox,.postTrivia,.endgameBox,.gameOverBox{display:none;margin:12px 16px 0;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.30)}.triviaBox.show,.postTrivia.show,.endgameBox.show,.gameOverBox.show{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px, 92vw);transform:translateX(105%);transition:transform .22s ease;background:rgba(0,0,0,.72);border-left:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);padding:14px;overflow:auto;z-index:90}.drawer.show{transform:translateX(0)}
+.field{display:flex;gap:8px;margin:8px 0}.input{flex:1;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;border-radius:14px;padding:10px 10px;font-weight:900}
+.list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tagP{padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);font-weight:900}
+</style></head><body>
+<div class="topBar"><button class="cog" id="cogBtn" title="Config">⚙</button></div>
+
+<section id="splash" class="screen active"><div class="center"><div class="card">
+<div class="logoWrap"><img class="logo" src="logo.png" alt="Socks of Destiny logo"></div>
+<h1>Socks of Destiny</h1><div style="color:rgba(255,255,255,.75);font-weight:900;">The festive sock-swap where dignity goes to die.</div>
+<div style="margin-top:14px;text-align:center;font-weight:1000;color:rgba(255,255,255,.86);">Tap anywhere to begin <span class="cursor"></span></div>
+</div></div></section>
+
+<section id="wheelScreen" class="screen"><div class="wheelLayout">
+<div class="wheelWrap"><div class="pointer"></div><canvas id="wheelCanvas" width="900" height="900"></canvas></div>
+<div class="hud"><div class="pill" id="wheelStatus">Spin to assign socks</div></div>
+<div class="btnRow"><button class="btn" id="spinBtn" type="button">SPIN</button><button class="btn alt" id="toTurnsBtn" type="button">Next Stage</button></div>
+<div style="color:rgba(255,255,255,.75);font-weight:900;text-align:center;width:min(560px,92vw);" id="wheelHint">Wheel empties → Dice stage unlocks.</div>
+</div></section>
+
+<section id="turnScreen" class="screen"><div class="wheelLayout"><div class="card" style="width:min(560px,92vw);">
+<h1 style="margin:0 0 8px;font-size:22px;">Turn Picker</h1>
+<div style="color:rgba(255,255,255,.75);font-weight:900;" id="turnInfo">Tap to summon the next contender.</div>
+<div class="btnRow" style="width:100%;margin-top:12px;"><button class="btn" id="pickTurnBtn" type="button">Pick Contender</button>
+<button class="btn alt" id="resetTurnsBtn" type="button">Reset Turns</button></div>
+<div class="list" id="turnRemaining"></div></div></div></section>
+
+<div class="overlay" id="overlay"><div class="turnCard">
+<div class="turnHead"><div class="turnTitle" id="overlayTitle">The Dice Decides</div><div style="font-size:12px;color:rgba(255,255,255,.70);font-weight:900;" id="overlaySub">Roll the dice. Obey.</div></div>
+<div class="turnBody"><div class="type" id="overlayText"></div></div>
+
+<div class="diceAnim" id="diceAnim" aria-hidden="true">
+  <div class="die"><div class="pip p1"></div><div class="pip p2"></div><div class="pip p3"></div><div class="pip p4"></div><div class="pip p5"></div><div class="pip p6"></div></div>
+  <div style="font-weight:1100;color:rgba(255,255,255,.92);">Rolling…</div>
+</div>
+
+<div class="triviaBox" id="triviaBox">
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;">
+    <div style="font-weight:1100;font-size:18px;line-height:1.25;" id="triviaQ"></div>
+    <div style="min-width:64px;text-align:center;font-weight:1200;border-radius:14px;padding:8px 10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);" id="triviaTimer"></div>
+  </div>
+  <div class="choices" id="triviaChoices"></div>
+</div>
+
+<div class="postTrivia" id="postTrivia">
+  <div style="font-weight:1100;" id="postTriviaMsg"></div>
+  <div class="btnRow" style="width:100%;margin-top:12px;"><button class="btn primary" id="postTriviaContinue" type="button">Tap to continue</button></div>
+</div>
+
+<div class="endgameBox" id="endgameBox">
+  <div style="font-weight:1200;font-size:18px;">Play again or take your socks and RUN?</div>
+  <div style="font-size:12px;color:rgba(255,255,255,.70);font-weight:900;margin-top:6px;">Tick the people who want to continue. Unticked = abstain and flee.</div>
+  <div class="endList" id="endgameList"></div>
+  <div class="btnRow" style="width:100%;margin-top:12px;">
+    <button class="btn" id="endgameContinueBtn" type="button">Continue with Selected</button>
+    <button class="btn alt" id="endgameFinishBtn" type="button">Finish Game</button>
+  </div>
+</div>
+
+<div class="gameOverBox" id="gameOverBox">
+  <div class="logoWrap" style="padding-top:0;">
+    <img class="logo" src="logo.png" alt="Socks of Destiny logo" style="width:min(320px,70vw);">
+  </div>
+  <div style="font-weight:1400;font-size:22px;letter-spacing:.8px;margin-top:6px;">GAME OVER.</div>
+  <div style="margin-top:10px;color:rgba(255,255,255,.88);font-weight:1000;line-height:1.25;">Reveal your socks. Lie about how you got them. Blame the dice.</div>
+  <div class="btnRow" style="width:100%;margin-top:14px;">
+    <button class="btn primary" id="gameOverRestartBtn" type="button">Tap to Restart</button>
+  </div>
+</div>
+
+<div class="turnFooter"><button class="btn" id="rollBtn" type="button">Roll Dice</button><button class="btn primary" id="endTurnBtn" type="button">End Turn</button></div>
+</div></div>
+
+<div class="drawer" id="drawer"><h2 style="margin:8px 0 8px;font-size:18px;font-weight:1100;">Config</h2><div style="font-size:12px;color:rgba(255,255,255,.70);font-weight:900;">Tap a name to remove.</div>
+<div class="field"><input class="input" id="playerInput" placeholder="Add player name"/><button class="btn" id="addPlayerBtn" type="button">Add</button></div>
+<div class="list" id="playerTags"></div>
+<div style="margin-top:12px;"><button class="btn alt" id="resetGameBtn" type="button">Hard Reset Game</button></div></div>
+
+<script src="app.js?v=v6t"></script></body></html>
